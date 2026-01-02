@@ -13,7 +13,7 @@ namespace AutoPartsMVC.Controllers
         [ResponseCache(CacheProfileName = "CachingVariant13")]
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Suppliers.Take(20).ToListAsync());
+            return View(await _context.Suppliers.ToListAsync());
         }
     }
 }

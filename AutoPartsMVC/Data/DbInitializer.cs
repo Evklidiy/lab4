@@ -1,4 +1,5 @@
 ﻿using AutoPartsMVC.Models;
+using Microsoft.EntityFrameworkCore; // Обязательно добавь этот using!
 
 namespace AutoPartsMVC.Data
 {
@@ -6,13 +7,18 @@ namespace AutoPartsMVC.Data
     {
         public static void Initialize(AutoPartsContext context)
         {
-            context.Database.EnsureCreated();
+            // ИСПРАВЛЕНИЕ 1: Используем Migrations вместо EnsureCreated
+            context.Database.Migrate();
 
+            // Проверка, есть ли данные
             if (context.SpareParts.Any()) return;
+
+            // ИСПРАВЛЕНИЕ 2: Больше данных (было 20, стало 50)
+            int count = 50;
 
             // 1. Запчасти
             var parts = new List<SparePart>();
-            for (int i = 1; i <= 20; i++)
+            for (int i = 1; i <= count; i++)
             {
                 parts.Add(new SparePart
                 {
@@ -26,32 +32,34 @@ namespace AutoPartsMVC.Data
             context.SpareParts.AddRange(parts);
             context.SaveChanges();
 
-            // 2. Поставщики
+            // 2. Поставщики (сделаем 10 штук)
             var suppliers = new List<Supplier>();
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= 10; i++)
             {
                 suppliers.Add(new Supplier
                 {
                     Name = $"OOO Поставщик {i}",
                     Contacts = $"+7900{i:D4}",
-                    Rating = i
+                    Rating = (i % 5) + 1
                 });
             }
             context.Suppliers.AddRange(suppliers);
             context.SaveChanges();
 
-            // 3. Поставки (Связываем с поставщиками)
+            // 3. Поставки
             var random = new Random();
-            for (int i = 1; i <= 20; i++)
+            for (int i = 1; i <= count; i++)
             {
                 context.SupplyBatches.Add(new SupplyBatch
                 {
-                    SupplierId = random.Next(1, 6), // ID от 1 до 5
+                    SupplierId = random.Next(1, 11), // ID от 1 до 10
                     Date = DateTime.Now.AddDays(-i),
-                    Status = "Получена"
+                    Status = i % 2 == 0 ? "Получена" : "В пути"
                 });
             }
             context.SaveChanges();
+
+            // (Можно добавить генерацию для Sales и Stocks, если нужно, но 3 таблиц достаточно)
         }
     }
 }

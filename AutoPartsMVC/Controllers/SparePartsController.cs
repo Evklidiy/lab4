@@ -18,7 +18,7 @@ namespace AutoPartsMVC.Controllers
         public async Task<IActionResult> Index()
         {
             // Берем первые 20
-            return View(await _context.SpareParts.Take(20).ToListAsync());
+            return View(await _context.SpareParts.ToListAsync());
         }
     }
 }
