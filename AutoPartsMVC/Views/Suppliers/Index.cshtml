@@ -1,0 +1,16 @@
+﻿@model IEnumerable<AutoPartsMVC.Models.Supplier>
+@{ ViewData["Title"] = "Поставщики"; }
+
+<h2>Поставщики (Кэш: 266 сек)</h2>
+<p>Время: @DateTime.Now</p>
+
+<table class="table table-dark">
+    <thead>
+        <tr><th>Название</th><th>Контакты</th><th>Рейтинг</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr><td>@item.Name</td><td>@item.Contacts</td><td>@item.Rating</td></tr>
+        }
+    </tbody>
+</table>

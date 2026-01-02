@@ -1,0 +1,29 @@
+﻿@model IEnumerable<AutoPartsMVC.Models.SupplyBatch>
+@{ ViewData["Title"] = "Поставки"; }
+
+<h2>Поставки (Демонстрация связей One-to-Many)</h2>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID Поставки</th>
+            <th>Дата</th>
+            <th>Поставщик (Имя вместо ID)</th> 
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <!-- Выводим Name поставщика, а не SupplierId -->
+                <td style="color: green; font-weight: bold;">
+                    @item.Supplier.Name
+                </td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

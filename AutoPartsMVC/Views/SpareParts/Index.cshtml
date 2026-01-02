@@ -1,0 +1,27 @@
+﻿@model IEnumerable<AutoPartsMVC.Models.SparePart>
+@{ ViewData["Title"] = "Запчасти"; }
+
+<h2>Список запчастей (Кэш: 266 сек)</h2>
+<p>Время генерации: @DateTime.Now.ToString("HH:mm:ss")</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Артикул</th>
+            <th>Название</th>
+            <th>Цена продажи</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Article</td>
+                <td>@item.Name</td>
+                <td>@item.SalePrice</td>
+            </tr>
+        }
+    </tbody>
+</table>
